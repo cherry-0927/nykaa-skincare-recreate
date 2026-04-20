@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nykaa — Skincare That Works</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --pink:     #FC2779;
+  --pink-lt:  #FF6BA8;
+  --pink-pale:#FFF0F6;
+  --pink-mid: #FFD6E8;
+  --dark:     #1A0A10;
+  --charcoal: #3D1C26;
+  --peach:    #FFF5F0;
+  --gold:     #C9822A;
+  --gold-lt:  #F0C070;
+  --white:    #FFFFFF;
+  --gray:     #8A7A80;
+  --border:   rgba(252,39,121,0.15);
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: #fff; color: var(--dark); overflow-x: hidden; cursor: none; }
+
+/* CURSOR */
+.cur { position: fixed; width: 10px; height: 10px; background: var(--pink); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width .3s, height .3s, background .3s; }
+.cur-r { position: fixed; width: 38px; height: 38px; border: 1.5px solid var(--pink); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: transform .18s ease-out, width .35s, height .35s; opacity: .55; }
+.cur.hov { width: 16px; height: 16px; background: var(--dark); }
+.cur-r.hov { width: 54px; height: 54px; opacity: .25; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 4rem; height: 70px;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow .3s;
+}
+nav.scrolled { box-shadow: 0 4px 30px rgba(252,39,121,.08); }
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-mark {
+  width: 38px; height: 38px;
+  background: var(--pink);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-family: 'DM Serif Display', serif; font-size: 1rem;
+  flex-shrink: 0;
+}
+.logo-text { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--pink); letter-spacing: 0.05em; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { font-size: .8rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--charcoal); text-decoration: none; transition: color .25s; }
+.nav-links a:hover { color: var(--pink); }
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+.btn-nav {
+  background: var(--pink); color: white;
+  border: none; padding: .55rem 1.4rem;
+  border-radius: 50px; font-size: .75rem; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase;
+  cursor: none; transition: background .25s, transform .2s;
+}
+.btn-nav:hover { background: var(--charcoal); transform: scale(1.03); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: grid; grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fff8fb 0%, #fff0f6 60%, #ffe8f2 100%);
+}
+.hero-canvas { position: absolute; inset: 0; z-index: 0; }
+
+/* HERO — crow / particle animation layer */
+.hero-particles { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 9rem 3rem 5rem 4.5rem;
+  position: relative; z-index: 3;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: var(--pink-pale); border: 1px solid var(--border);
+  border-radius: 50px; padding: .35rem 1rem;
+  font-size: .68rem; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--pink);
+  margin-bottom: 1.8rem; width: fit-content;
+  opacity: 0; animation: slideDown .8s .2s forwards;
+}
+.badge-dot { width: 6px; height: 6px; background: var(--pink); border-radius: 50%; animation: blink 1.4s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+.hero-h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(3.2rem, 6vw, 5.5rem);
+  line-height: 1.0;
+  color: var(--dark);
+  margin-bottom: 1.5rem;
+  opacity: 0; animation: slideUp .9s .4s forwards;
+}
+.hero-h1 .pink { color: var(--pink); }
+.hero-h1 em { font-style: italic; }
+
+.hero-sub {
+  font-size: .9rem; line-height: 1.9; color: var(--gray);
+  max-width: 380px; margin-bottom: 2.5rem;
+  opacity: 0; animation: slideUp .9s .6s forwards;
+}
+
+.hero-actions {
+  display: flex; align-items: center; gap: 1.2rem;
+  opacity: 0; animation: slideUp .9s .8s forwards;
+}
+.btn-primary {
+  background: var(--pink); color: white;
+  padding: .85rem 2.2rem; border-radius: 50px;
+  font-size: .82rem; font-weight: 600; letter-spacing: .05em;
+  text-decoration: none; display: inline-block;
+  transition: transform .25s, box-shadow .25s;
+  box-shadow: 0 8px 24px rgba(252,39,121,.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(252,39,121,.45); }
+.btn-ghost {
+  font-size: .82rem; font-weight: 500; color: var(--dark);
+  text-decoration: none; display: flex; align-items: center; gap: .6rem;
+  transition: gap .3s;
+}
+.btn-ghost:hover { gap: 1rem; color: var(--pink); }
+.btn-ghost .arr { font-size: 1.1rem; }
+
+.hero-stats {
+  display: flex; gap: 2rem; margin-top: 3rem;
+  opacity: 0; animation: slideUp .9s 1s forwards;
+}
+.stat-item { }
+.stat-num { font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: var(--pink); line-height: 1; }
+.stat-lbl { font-size: .68rem; color: var(--gray); letter-spacing: .08em; text-transform: uppercase; margin-top: .2rem; }
+
+/* Hero right — product float */
+.hero-right {
+  display: flex; align-items: center; justify-content: center;
+  position: relative; z-index: 3; padding: 9rem 4rem 5rem 2rem;
+}
+.hero-products-float {
+  position: relative; width: 340px; height: 420px;
+}
+
+/* Floating product bubbles */
+.fp { position: absolute; border-radius: 16px; overflow: hidden; background: white;
+  box-shadow: 0 8px 32px rgba(252,39,121,.12), 0 2px 8px rgba(0,0,0,.06);
+  opacity: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem;
+  transition: transform .3s, box-shadow .3s;
+}
+.fp:hover { transform: scale(1.04) translateY(-4px) !important; box-shadow: 0 16px 40px rgba(252,39,121,.22) !important; }
+.fp-1 { width: 155px; height: 185px; top: 0; left: 20px; animation: floatIn .8s 1s forwards, floatBob 5s 1.8s infinite ease-in-out; }
+.fp-2 { width: 140px; height: 165px; top: 30px; right: 0; animation: floatIn .8s 1.2s forwards, floatBob 6s 2s infinite ease-in-out reverse; }
+.fp-3 { width: 130px; height: 150px; bottom: 40px; left: 0; animation: floatIn .8s 1.4s forwards, floatBob 7s 2.2s infinite ease-in-out; }
+.fp-4 { width: 145px; height: 170px; bottom: 20px; right: 15px; animation: floatIn .8s 1.6s forwards, floatBob 5.5s 2.4s infinite ease-in-out reverse; }
+
+.fp-icon { font-size: 2.2rem; margin-bottom: .5rem; }
+.fp-brand { font-size: .58rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--pink); margin-bottom: .2rem; }
+.fp-name { font-size: .72rem; font-weight: 600; color: var(--dark); text-align: center; line-height: 1.3; margin-bottom: .35rem; }
+.fp-price { font-size: .78rem; font-weight: 700; color: var(--gold); }
+.fp-rating { font-size: .6rem; color: var(--gray); margin-top: .15rem; }
+.fp-badge-new {
+  position: absolute; top: 8px; right: 8px;
+  background: var(--pink); color: white;
+  font-size: .5rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; padding: 3px 7px; border-radius: 50px;
+}
+.fp-badge-hot {
+  position: absolute; top: 8px; right: 8px;
+  background: var(--gold); color: white;
+  font-size: .5rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; padding: 3px 7px; border-radius: 50px;
+}
+
+/* CROW ANIMATION — animated text ticker / scroll crow */
+.crow-section {
+  background: var(--dark);
+  padding: .9rem 0;
+  overflow: hidden;
+  position: relative;
+  z-index: 10;
+}
+.crow-track-wrap { display: flex; overflow: hidden; }
+.crow-track {
+  display: flex; align-items: center; gap: 0;
+  animation: crow 28s linear infinite;
+  width: max-content;
+}
+.crow-track-2 {
+  animation: crow2 20s linear infinite;
+  animation-delay: -.5s;
+}
+.crow-item {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0 2.5rem; white-space: nowrap;
+  font-size: .75rem; font-weight: 500; letter-spacing: .12em;
+  text-transform: uppercase; color: rgba(255,255,255,.55);
+}
+.crow-item .ci-icon { font-size: .9rem; }
+.crow-item .ci-accent { color: var(--pink-lt); font-weight: 600; }
+.crow-sep { color: var(--pink); font-size: 1rem; opacity: .6; }
+
+/* Second crow row */
+.crow-row2 {
+  border-top: 1px solid rgba(255,255,255,.05);
+  padding: .7rem 0;
+}
+.crow-track.rev { animation: crowRev 25s linear infinite; }
+
+/* MARQUEE label top */
+.section-eyebrow {
+  font-size: .62rem; font-weight: 700; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--pink);
+  display: flex; align-items: center; gap: .75rem;
+  margin-bottom: 1rem;
+}
+.section-eyebrow::before { content: ''; width: 24px; height: 2px; background: var(--pink); border-radius: 2px; }
+
+/* BESTSELLERS */
+.bestsellers { padding: 6rem 4.5rem; background: var(--peach); }
+.section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 3.5rem; }
+.section-title { font-family: 'DM Serif Display', serif; font-size: clamp(2rem,4vw,3.2rem); color: var(--dark); line-height: 1.1; }
+.section-title em { color: var(--pink); font-style: italic; }
+.see-all { font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--pink); text-decoration: none; display: flex; align-items: center; gap: .5rem; transition: gap .3s; }
+.see-all:hover { gap: 1rem; }
+.see-all::after { content: '→'; }
+
+/* Product cards grid */
+.products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.product-card {
+  background: white; border-radius: 20px; overflow: hidden;
+  border: 1px solid rgba(252,39,121,.08);
+  transition: transform .35s, box-shadow .35s;
+  cursor: none;
+  position: relative;
+}
+.product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(252,39,121,.13); }
+
+.pc-image {
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, var(--pink-pale), var(--pink-mid));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3.5rem; position: relative; overflow: hidden;
+}
+.pc-image::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.4), transparent 60%);
+}
+.pc-badge {
+  position: absolute; top: 12px; left: 12px; z-index: 2;
+  font-size: .55rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 50px; color: white;
+}
+.pc-badge.bestseller { background: var(--pink); }
+.pc-badge.new { background: var(--gold); }
+.pc-badge.viral { background: #7C3AED; }
+.pc-badge.kbeauty { background: #0891B2; }
+
+.pc-wishlist {
+  position: absolute; top: 12px; right: 12px; z-index: 2;
+  width: 32px; height: 32px; background: white; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .85rem; box-shadow: 0 2px 8px rgba(0,0,0,.1);
+  opacity: 0; transition: opacity .3s;
+}
+.product-card:hover .pc-wishlist { opacity: 1; }
+
+.pc-body { padding: 1.2rem; }
+.pc-brand { font-size: .6rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--pink); margin-bottom: .3rem; }
+.pc-name { font-size: .82rem; font-weight: 600; color: var(--dark); line-height: 1.4; margin-bottom: .4rem; min-height: 2.4rem; }
+.pc-desc { font-size: .7rem; color: var(--gray); line-height: 1.6; margin-bottom: .8rem; }
+.pc-bottom { display: flex; align-items: center; justify-content: space-between; }
+.pc-price { font-size: .95rem; font-weight: 700; color: var(--dark); }
+.pc-price .original { font-size: .72rem; font-weight: 400; color: var(--gray); text-decoration: line-through; margin-left: .4rem; }
+.pc-rating { display: flex; align-items: center; gap: .3rem; font-size: .68rem; color: var(--gray); }
+.pc-rating .stars { color: var(--gold); font-size: .7rem; }
+.pc-add {
+  margin-top: 1rem; width: 100%;
+  background: var(--pink-pale); color: var(--pink);
+  border: 1.5px solid var(--border); border-radius: 50px;
+  padding: .6rem; font-size: .72rem; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; cursor: none;
+  transition: background .25s, color .25s;
+  transform: translateY(0); opacity: 0;
+  transition: opacity .3s, transform .3s, background .25s, color .25s;
+}
+.product-card:hover .pc-add { opacity: 1; transform: translateY(0); }
+.pc-add:hover { background: var(--pink); color: white; }
+
+/* CATEGORIES ROW */
+.categories { padding: 5rem 4.5rem; }
+.cat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2rem; margin-top: 3rem; }
+.cat-card {
+  border-radius: 18px; padding: 1.8rem 1.2rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .6rem; cursor: none; transition: transform .3s, box-shadow .3s;
+  border: 1px solid rgba(0,0,0,.04);
+}
+.cat-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(0,0,0,.08); }
+.cat-icon { font-size: 2rem; }
+.cat-name { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-align: center; line-height: 1.3; }
+.cat-count { font-size: .62rem; color: var(--gray); }
+.cat-1 { background: #FFF0F6; } .cat-1 .cat-name { color: #CC1760; }
+.cat-2 { background: #FFF8E8; } .cat-2 .cat-name { color: #92620A; }
+.cat-3 { background: #F0F8FF; } .cat-3 .cat-name { color: #0E5A8A; }
+.cat-4 { background: #F0FFF4; } .cat-4 .cat-name { color: #1A6B3A; }
+.cat-5 { background: #F5F0FF; } .cat-5 .cat-name { color: #5B21B6; }
+
+/* BRAND SPOTLIGHT */
+.spotlight { padding: 6rem 4.5rem; background: var(--dark); }
+.spotlight .section-eyebrow { color: var(--pink-lt); }
+.spotlight .section-title { color: white; }
+.brand-tabs { display: flex; gap: .8rem; margin: 2rem 0 3rem; flex-wrap: wrap; }
+.brand-tab {
+  padding: .5rem 1.2rem; border-radius: 50px;
+  font-size: .72rem; font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; cursor: none; transition: all .25s;
+  border: 1.5px solid rgba(255,255,255,.15);
+  color: rgba(255,255,255,.5);
+}
+.brand-tab.active { background: var(--pink); border-color: var(--pink); color: white; }
+.brand-tab:hover:not(.active) { border-color: var(--pink-lt); color: var(--pink-lt); }
+.brand-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 1.5rem; }
+.brand-hero-card {
+  background: linear-gradient(145deg, #2D0A18, #1A0A10);
+  border: 1px solid rgba(252,39,121,.25);
+  border-radius: 24px; padding: 2.5rem;
+  position: relative; overflow: hidden;
+}
+.brand-hero-card::before {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(252,39,121,.2), transparent 70%);
+}
+.bhc-tag { font-size: .6rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--pink-lt); margin-bottom: 1rem; }
+.bhc-name { font-family: 'DM Serif Display', serif; font-size: 2rem; color: white; line-height: 1.1; margin-bottom: .6rem; }
+.bhc-desc { font-size: .78rem; color: rgba(255,255,255,.55); line-height: 1.7; margin-bottom: 1.5rem; }
+.bhc-products { display: flex; gap: .5rem; flex-wrap: wrap; }
+.bhc-pill {
+  background: rgba(252,39,121,.12); border: 1px solid rgba(252,39,121,.25);
+  color: var(--pink-lt); font-size: .62rem; font-weight: 600;
+  padding: .3rem .8rem; border-radius: 50px;
+  letter-spacing: .06em; text-transform: uppercase;
+}
+.brand-small-card {
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
+  border-radius: 20px; padding: 1.8rem;
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: background .3s, border-color .3s;
+  cursor: none;
+}
+.brand-small-card:hover { background: rgba(252,39,121,.07); border-color: rgba(252,39,121,.2); }
+.bsc-icon { font-size: 2rem; margin-bottom: 1rem; }
+.bsc-name { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: white; margin-bottom: .5rem; }
+.bsc-desc { font-size: .72rem; color: rgba(255,255,255,.45); line-height: 1.7; margin-bottom: 1rem; }
+.bsc-stat { font-size: .68rem; color: var(--pink-lt); font-weight: 600; }
+
+/* CONCERN QUIZ */
+.concern { padding: 6rem 4.5rem; background: linear-gradient(135deg, var(--pink-pale), white 60%); }
+.concern-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.concern-left .section-title { margin-bottom: 1rem; }
+.concern-left p { font-size: .85rem; color: var(--gray); line-height: 1.9; margin-bottom: 2rem; }
+.concern-pills { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2rem; }
+.cpill {
+  padding: .5rem 1.1rem; border-radius: 50px;
+  font-size: .72rem; font-weight: 600; cursor: none;
+  border: 1.5px solid var(--border); color: var(--charcoal);
+  background: white; transition: all .25s;
+}
+.cpill:hover, .cpill.sel { background: var(--pink); border-color: var(--pink); color: white; }
+.concern-right { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.concern-card {
+  background: white; border-radius: 16px; padding: 1.5rem;
+  border: 1px solid var(--border);
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+  cursor: none;
+}
+.concern-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(252,39,121,.1); border-color: rgba(252,39,121,.3); }
+.cc-icon { font-size: 1.5rem; margin-bottom: .6rem; }
+.cc-title { font-size: .78rem; font-weight: 700; color: var(--dark); margin-bottom: .3rem; }
+.cc-count { font-size: .65rem; color: var(--gray); }
+
+/* REVIEW strip */
+.reviews { padding: 5rem 4.5rem; }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.review-card {
+  background: var(--peach); border-radius: 20px; padding: 2rem;
+  border: 1px solid rgba(252,39,121,.07);
+  position: relative;
+  transition: transform .3s;
+}
+.review-card:hover { transform: translateY(-4px); }
+.rv-stars { color: var(--gold); font-size: .9rem; margin-bottom: .8rem; }
+.rv-text { font-size: .82rem; color: var(--charcoal); line-height: 1.8; font-style: italic; margin-bottom: 1rem; }
+.rv-author { display: flex; align-items: center; gap: .75rem; }
+.rv-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .75rem; font-weight: 700; color: white;
+  background: var(--pink); flex-shrink: 0;
+}
+.rv-name { font-size: .75rem; font-weight: 600; color: var(--dark); }
+.rv-product { font-size: .65rem; color: var(--gray); }
+.rv-quote { position: absolute; top: 1.2rem; right: 1.5rem; font-family: 'DM Serif Display', serif; font-size: 3rem; color: var(--pink); opacity: .1; line-height: 1; }
+
+/* OFFER BANNER */
+.offer-banner {
+  margin: 0 4.5rem 5rem;
+  background: linear-gradient(135deg, var(--pink) 0%, #E91E77 50%, #C0145E 100%);
+  border-radius: 28px; padding: 3.5rem 4rem;
+  display: flex; align-items: center; justify-content: space-between;
+  position: relative; overflow: hidden;
+}
+.offer-banner::before {
+  content: '';
+  position: absolute; top: -60px; right: -60px;
+  width: 280px; height: 280px;
+  background: rgba(255,255,255,.08);
+  border-radius: 50%;
+}
+.offer-banner::after {
+  content: '';
+  position: absolute; bottom: -80px; right: 200px;
+  width: 200px; height: 200px;
+  background: rgba(255,255,255,.05);
+  border-radius: 50%;
+}
+.ob-left { position: relative; z-index: 1; }
+.ob-eyebrow { font-size: .65rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.65); margin-bottom: .7rem; }
+.ob-title { font-family: 'DM Serif Display', serif; font-size: 2.6rem; color: white; line-height: 1.1; margin-bottom: .7rem; }
+.ob-sub { font-size: .82rem; color: rgba(255,255,255,.75); }
+.ob-right { display: flex; flex-direction: column; align-items: flex-end; gap: 1rem; position: relative; z-index: 1; }
+.ob-code {
+  background: rgba(255,255,255,.15); border: 1.5px dashed rgba(255,255,255,.4);
+  border-radius: 12px; padding: .8rem 1.5rem;
+  font-size: .9rem; font-weight: 700; letter-spacing: .15em;
+  color: white; text-transform: uppercase;
+}
+.btn-white {
+  background: white; color: var(--pink);
+  padding: .8rem 2rem; border-radius: 50px;
+  font-size: .78rem; font-weight: 700; letter-spacing: .05em;
+  text-decoration: none; transition: transform .25s, box-shadow .25s;
+  box-shadow: 0 6px 20px rgba(0,0,0,.15);
+}
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,.2); }
+
+/* FOOTER */
+footer {
+  background: var(--dark); padding: 5rem 4.5rem 0;
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 4rem; border-top: 1px solid rgba(255,255,255,.05);
+}
+.ft-brand-desc { font-size: .78rem; color: rgba(255,255,255,.4); line-height: 1.9; margin: 1.2rem 0; max-width: 240px; }
+.ft-social { display: flex; gap: .8rem; }
+.ft-soc-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .8rem; color: rgba(255,255,255,.5);
+  cursor: none; transition: background .25s, color .25s;
+}
+.ft-soc-btn:hover { background: var(--pink); color: white; border-color: var(--pink); }
+.ft-col h5 { font-size: .65rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-bottom: 1.5rem; }
+.ft-col ul { list-style: none; }
+.ft-col li { margin-bottom: .75rem; }
+.ft-col a { font-size: .78rem; color: rgba(255,255,255,.5); text-decoration: none; transition: color .25s; }
+.ft-col a:hover { color: var(--pink-lt); }
+.ft-bottom {
+  border-top: 1px solid rgba(255,255,255,.05);
+  margin-top: 3rem; padding: 1.5rem 0;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.ft-bottom p { font-size: .65rem; color: rgba(255,255,255,.25); letter-spacing: .06em; }
+.ft-badges { display: flex; gap: .6rem; }
+.ft-b {
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+  border-radius: 6px; padding: .3rem .7rem;
+  font-size: .6rem; color: rgba(255,255,255,.3);
+  font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+}
+
+/* Scroll reveal */
+.rev { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.rev.vis { opacity: 1; transform: translateY(0); }
+.rev.d1 { transition-delay: .1s; } .rev.d2 { transition-delay: .2s; }
+.rev.d3 { transition-delay: .3s; } .rev.d4 { transition-delay: .4s; }
+.rev.d5 { transition-delay: .5s; }
+
+/* KEYFRAMES */
+@keyframes slideUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+@keyframes slideDown { from{opacity:0;transform:translateY(-14px)} to{opacity:1;transform:translateY(0)} }
+@keyframes floatIn { from{opacity:0;transform:scale(.8) translateY(20px)} to{opacity:1;transform:scale(1) translateY(0)} }
+@keyframes floatBob {
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  33%{transform:translateY(-10px) rotate(1.5deg)}
+  66%{transform:translateY(5px) rotate(-1deg)}
+}
+@keyframes crow { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+@keyframes crow2 { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+@keyframes crowRev { from{transform:translateX(-50%)} to{transform:translateX(0)} }
+
+/* Hero particle animation */
+@keyframes particleRise {
+  0%{transform:translateY(0) scale(1);opacity:.6}
+  100%{transform:translateY(-110vh) scale(.3);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="logo-mark">N</div>
+    <span class="logo-text">nykaa</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Skincare</a></li>
+    <li><a href="#">Makeup</a></li>
+    <li><a href="#">Brands</a></li>
+    <li><a href="#">Offers</a></li>
+    <li><a href="#">K-Beauty</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-nav">Shop Now</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero">
+  <canvas id="heroCanvas" class="hero-canvas"></canvas>
+  <div class="hero-particles" id="particles"></div>
+
+  <div class="hero-left">
+    <div class="hero-badge"><span class="badge-dot"></span> New Arrivals · Spring 2026</div>
+    <h1 class="hero-h1">
+      Your glow<br>
+      starts <span class="pink"><em>here.</em></span>
+    </h1>
+    <p class="hero-sub">India's #1 beauty destination. Discover 2,000+ skincare products from the world's best brands — from Minimalist to K-Beauty icons.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">Shop Skincare</a>
+      <a href="#" class="btn-ghost">Take Skin Quiz <span class="arr">→</span></a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">2M+</div>
+        <div class="stat-lbl">Happy Shoppers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2,000+</div>
+        <div class="stat-lbl">Skincare Products</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-lbl">Premium Brands</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-products-float">
+      <div class="fp fp-1">
+        <span class="fp-badge-hot">HOT</span>
+        <div class="fp-icon">🌟</div>
+        <div class="fp-brand">Minimalist</div>
+        <div class="fp-name">10% Vitamin C Serum</div>
+        <div class="fp-price">₹699</div>
+        <div class="fp-rating">⭐ 4.6 · 12k reviews</div>
+      </div>
+      <div class="fp fp-2">
+        <span class="fp-badge-new">NEW</span>
+        <div class="fp-icon">💧</div>
+        <div class="fp-brand">The Ordinary</div>
+        <div class="fp-name">Niacinamide 10% + Zinc</div>
+        <div class="fp-price">₹600</div>
+        <div class="fp-rating">⭐ 4.7 · 18k reviews</div>
+      </div>
+      <div class="fp fp-3">
+        <div class="fp-icon">☀️</div>
+        <div class="fp-brand">Beauty of Joseon</div>
+        <div class="fp-name">Relief Sunscreen</div>
+        <div class="fp-price">₹1,199</div>
+        <div class="fp-rating">⭐ 4.8 · 9k reviews</div>
+      </div>
+      <div class="fp fp-4">
+        <span class="fp-badge-hot">VIRAL</span>
+        <div class="fp-icon">🫙</div>
+        <div class="fp-brand">Dot & Key</div>
+        <div class="fp-name">Barrier Repair Moisturiser</div>
+        <div class="fp-price">₹549</div>
+        <div class="fp-rating">⭐ 4.5 · 15k reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ CROW SECTION ═══════════════════ -->
+<div class="crow-section">
+  <div class="crow-track-wrap">
+    <div class="crow-track" id="crowTrack1">
+      <span class="crow-item"><span class="ci-icon">✨</span> <span class="ci-accent">Minimalist</span> · India's #1 Serum Brand <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">🌸</span> <span class="ci-accent">The Ordinary</span> · Science-Backed Skincare <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">💫</span> <span class="ci-accent">Dot & Key</span> · #1 Fastest Growing Brand 2025 <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">🇰🇷</span> <span class="ci-accent">K-Beauty</span> · Beauty of Joseon · LANEIGE <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">🛡️</span> <span class="ci-accent">CeraVe</span> · Dermatologist Recommended <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">💧</span> <span class="ci-accent">Cetaphil</span> · Sensitive Skin Expert <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">⚡</span> <span class="ci-accent">Neutrogena</span> · Hydro Boost #1 Bestseller <span class="crow-sep">·</span></span>
+      <!-- dupe for seamless loop -->
+      <span class="crow-item"><span class="ci-icon">✨</span> <span class="ci-accent">Minimalist</span> · India's #1 Serum Brand <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">🌸</span> <span class="ci-accent">The Ordinary</span> · Science-Backed Skincare <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">💫</span> <span class="ci-accent">Dot & Key</span> · #1 Fastest Growing Brand 2025 <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">🇰🇷</span> <span class="ci-accent">K-Beauty</span> · Beauty of Joseon · LANEIGE <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">🛡️</span> <span class="ci-accent">CeraVe</span> · Dermatologist Recommended <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">💧</span> <span class="ci-accent">Cetaphil</span> · Sensitive Skin Expert <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">⚡</span> <span class="ci-accent">Neutrogena</span> · Hydro Boost #1 Bestseller <span class="crow-sep">·</span></span>
+    </div>
+  </div>
+  <div class="crow-track-wrap crow-row2">
+    <div class="crow-track rev">
+      <span class="crow-item"><span class="ci-icon">🌿</span> Free Delivery over ₹499 <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">🔄</span> Easy 30-Day Returns <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">🏷️</span> <span class="ci-accent">Up to 60% OFF</span> · Pink Friday Sale Nov 2026 <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">✅</span> 100% Authentic Products Guaranteed <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">💳</span> EMI available on orders above ₹3000 <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">🚀</span> Nykaa Now — 10-Min Delivery in Select Cities <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">🌿</span> Free Delivery over ₹499 <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">🔄</span> Easy 30-Day Returns <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">🏷️</span> <span class="ci-accent">Up to 60% OFF</span> · Pink Friday Sale Nov 2026 <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">✅</span> 100% Authentic Products Guaranteed <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">💳</span> EMI available on orders above ₹3000 <span class="crow-sep">·</span></span>
+      <span class="crow-item"><span class="ci-icon">🚀</span> Nykaa Now — 10-Min Delivery in Select Cities <span class="crow-sep">·</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ CATEGORIES ═══════════════════ -->
+<section class="categories">
+  <div class="section-eyebrow rev">Browse by Category</div>
+  <div class="section-header" style="margin-bottom:0">
+    <h2 class="section-title rev d1">Every skin concern,<br><em>sorted.</em></h2>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card cat-1 rev d1"><span class="cat-icon">🌟</span><span class="cat-name">Serums & Actives</span><span class="cat-count">486 products</span></div>
+    <div class="cat-card cat-2 rev d2"><span class="cat-icon">☀️</span><span class="cat-name">Sunscreen & SPF</span><span class="cat-count">312 products</span></div>
+    <div class="cat-card cat-3 rev d3"><span class="cat-icon">💧</span><span class="cat-name">Moisturisers</span><span class="cat-count">428 products</span></div>
+    <div class="cat-card cat-4 rev d4"><span class="cat-icon">🫧</span><span class="cat-name">Cleansers</span><span class="cat-count">275 products</span></div>
+    <div class="cat-card cat-5 rev d5"><span class="cat-icon">🌙</span><span class="cat-name">Night Care</span><span class="cat-count">198 products</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════════ BESTSELLERS ═══════════════════ -->
+<section class="bestsellers">
+  <div class="section-header rev">
+    <div>
+      <div class="section-eyebrow">2025–2026 Bestsellers</div>
+      <h2 class="section-title">What India is <em>loving.</em></h2>
+    </div>
+    <a href="#" class="see-all">View all</a>
+  </div>
+  <div class="products-grid">
+
+    <!-- Card 1 -->
+    <div class="product-card rev d1">
+      <div class="pc-image" style="background:linear-gradient(135deg,#FFF0F6,#FFD6E8);">
+        <span class="pc-badge bestseller">Bestseller</span>
+        <div class="pc-wishlist">🤍</div>
+        <span style="font-size:3.5rem">🌟</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-brand">Minimalist</div>
+        <div class="pc-name">10% Vitamin C Serum For Glowing Skin</div>
+        <div class="pc-desc">The glow-getter of 2025. Brightens &amp; evens tone in weeks.</div>
+        <div class="pc-bottom">
+          <div class="pc-price">₹699 <span class="original">₹999</span></div>
+          <div class="pc-rating"><span class="stars">★★★★★</span> 4.6</div>
+        </div>
+        <button class="pc-add">+ Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card rev d2">
+      <div class="pc-image" style="background:linear-gradient(135deg,#F0F8FF,#D0EAFF);">
+        <span class="pc-badge viral">Viral</span>
+        <div class="pc-wishlist">🤍</div>
+        <span style="font-size:3.5rem">💧</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-brand">The Ordinary</div>
+        <div class="pc-name">Niacinamide 10% + Zinc 1% Face Serum</div>
+        <div class="pc-desc">Iconic pore-minimiser. Science-backed, wallet-friendly.</div>
+        <div class="pc-bottom">
+          <div class="pc-price">₹600</div>
+          <div class="pc-rating"><span class="stars">★★★★★</span> 4.7</div>
+        </div>
+        <button class="pc-add">+ Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card rev d3">
+      <div class="pc-image" style="background:linear-gradient(135deg,#FFF8E8,#FFE8B0);">
+        <span class="pc-badge kbeauty">K-Beauty</span>
+        <div class="pc-wishlist">🤍</div>
+        <span style="font-size:3.5rem">☀️</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-brand">Beauty of Joseon</div>
+        <div class="pc-name">Relief Sunscreen: Green Tea + Panthenol SPF 50+</div>
+        <div class="pc-desc">Cult K-beauty sunscreen. Stays, repurchased, relied upon.</div>
+        <div class="pc-bottom">
+          <div class="pc-price">₹1,199 <span class="original">₹1,499</span></div>
+          <div class="pc-rating"><span class="stars">★★★★★</span> 4.8</div>
+        </div>
+        <button class="pc-add">+ Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="product-card rev d4">
+      <div class="pc-image" style="background:linear-gradient(135deg,#F5F0FF,#E0D0FF);">
+        <span class="pc-badge bestseller">Bestseller</span>
+        <div class="pc-wishlist">🤍</div>
+        <span style="font-size:3.5rem">🫙</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-brand">Dot & Key</div>
+        <div class="pc-name">Barrier Repair Face Moisturiser with Ceramides</div>
+        <div class="pc-desc">#1 fastest growing search 2025. 63% growth. Barrier-first.</div>
+        <div class="pc-bottom">
+          <div class="pc-price">₹549 <span class="original">₹699</span></div>
+          <div class="pc-rating"><span class="stars">★★★★★</span> 4.5</div>
+        </div>
+        <button class="pc-add">+ Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="product-card rev d1">
+      <div class="pc-image" style="background:linear-gradient(135deg,#F0FFF4,#C0E8C8);">
+        <span class="pc-badge new">Trending</span>
+        <div class="pc-wishlist">🤍</div>
+        <span style="font-size:3.5rem">💦</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-brand">The Ordinary</div>
+        <div class="pc-name">Hyaluronic Acid 2% + B5 Face Serum</div>
+        <div class="pc-desc">Multi-weight HA for deep, lasting hydration. Allure Beauty Award.</div>
+        <div class="pc-bottom">
+          <div class="pc-price">₹1,000</div>
+          <div class="pc-rating"><span class="stars">★★★★★</span> 4.7</div>
+        </div>
+        <button class="pc-add">+ Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="product-card rev d2">
+      <div class="pc-image" style="background:linear-gradient(135deg,#FFF0F0,#FFD0D0);">
+        <span class="pc-badge bestseller">Bestseller</span>
+        <div class="pc-wishlist">🤍</div>
+        <span style="font-size:3.5rem">🧴</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-brand">CeraVe</div>
+        <div class="pc-name">Moisturising Cream · Normal to Dry Skin</div>
+        <div class="pc-desc">25 moisturisers/minute sold on Nykaa. Dermat-recommended.</div>
+        <div class="pc-bottom">
+          <div class="pc-price">₹999 <span class="original">₹1,299</span></div>
+          <div class="pc-rating"><span class="stars">★★★★★</span> 4.6</div>
+        </div>
+        <button class="pc-add">+ Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="product-card rev d3">
+      <div class="pc-image" style="background:linear-gradient(135deg,#FFF8E8,#F0D890);">
+        <span class="pc-badge viral">Viral</span>
+        <div class="pc-wishlist">🤍</div>
+        <span style="font-size:3.5rem">🍑</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-brand">The Ordinary</div>
+        <div class="pc-name">AHA 30% + BHA 2% Peeling Solution</div>
+        <div class="pc-desc">Social media-famous exfoliating mask. Resurfaces in 10 mins.</div>
+        <div class="pc-bottom">
+          <div class="pc-price">₹950</div>
+          <div class="pc-rating"><span class="stars">★★★★☆</span> 4.4</div>
+        </div>
+        <button class="pc-add">+ Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Card 8 -->
+    <div class="product-card rev d4">
+      <div class="pc-image" style="background:linear-gradient(135deg,#F0F4FF,#C8D8FF);">
+        <span class="pc-badge kbeauty">K-Beauty</span>
+        <div class="pc-wishlist">🤍</div>
+        <span style="font-size:3.5rem">💗</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-brand">LANEIGE</div>
+        <div class="pc-name">Lip Glowy Balm · Berry</div>
+        <div class="pc-desc">Cult lip balm. Where self-care meets self-expression in 2025.</div>
+        <div class="pc-bottom">
+          <div class="pc-price">₹1,400 <span class="original">₹1,700</span></div>
+          <div class="pc-rating"><span class="stars">★★★★★</span> 4.8</div>
+        </div>
+        <button class="pc-add">+ Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════ BRAND SPOTLIGHT ═══════════════════ -->
+<section class="spotlight">
+  <div class="section-eyebrow rev">Brand Spotlight</div>
+  <h2 class="section-title rev d1">India's most-loved<br><em style="color:var(--pink-lt)">skincare brands.</em></h2>
+  <div class="brand-tabs rev d2">
+    <div class="brand-tab active">All Brands</div>
+    <div class="brand-tab">Indian</div>
+    <div class="brand-tab">K-Beauty</div>
+    <div class="brand-tab">International</div>
+    <div class="brand-tab">Derma</div>
+  </div>
+  <div class="brand-grid rev d2">
+    <div class="brand-hero-card">
+      <div class="bhc-tag">🌿 Homegrown · India's #1</div>
+      <div class="bhc-name">Minimalist</div>
+      <div class="bhc-desc">India's most trusted ingredient-led skincare brand. Transparent formulations, no-nonsense actives, dermatologist-backed results at accessible prices.</div>
+      <div class="bhc-products">
+        <span class="bhc-pill">Vitamin C 10%</span>
+        <span class="bhc-pill">Niacinamide 5%</span>
+        <span class="bhc-pill">SPF 50 Sunscreen</span>
+        <span class="bhc-pill">Retinol 0.3%</span>
+      </div>
+    </div>
+    <div class="brand-small-card rev d3">
+      <div>
+        <div class="bsc-icon">🇰🇷</div>
+        <div class="bsc-name">Beauty of Joseon</div>
+        <div class="bsc-desc">Korean heritage meets modern actives. Relief Sunscreen became a trusted daily staple for millions of Indians in 2025.</div>
+      </div>
+      <div class="bsc-stat">★ 4.8 avg rating · 9,000+ reviews</div>
+    </div>
+    <div class="brand-small-card rev d4">
+      <div>
+        <div class="bsc-icon">🔬</div>
+        <div class="bsc-name">The Ordinary</div>
+        <div class="bsc-desc">Clinically honest skincare. Exclusively on Nykaa in India. Ingredient literacy movement, powered by science and transparency.</div>
+      </div>
+      <div class="bsc-stat">🏆 Allure Beauty Award · HA Serum</div>
+    </div>
+    <div class="brand-small-card rev d3" style="grid-column: 2;">
+      <div>
+        <div class="bsc-icon">🌸</div>
+        <div class="bsc-name">Dot & Key</div>
+        <div class="bsc-desc">2025's fastest-growing beauty brand with 63% search growth. Barrier-first, ceramide-rich formulas that work as good as they look.</div>
+      </div>
+      <div class="bsc-stat">📈 63% search growth in 2025</div>
+    </div>
+    <div class="brand-small-card rev d4" style="grid-column: 3;">
+      <div>
+        <div class="bsc-icon">💊</div>
+        <div class="bsc-name">CeraVe</div>
+        <div class="bsc-desc">Dermatologist-developed. Sold 25 moisturisers per minute on Nykaa in 2025 — making hydration the core step in India's skincare.</div>
+      </div>
+      <div class="bsc-stat">25 units/minute sold · India</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ CONCERN SHOP ═══════════════════ -->
+<section class="concern">
+  <div class="concern-grid">
+    <div class="concern-left">
+      <div class="section-eyebrow rev">Skin-First Shopping</div>
+      <h2 class="section-title rev d1">Find products for<br><em>your concerns.</em></h2>
+      <p class="rev d2">Stop guessing. Tell us what your skin needs and we'll match you with the products India trusts most — backed by real reviews.</p>
+      <div class="concern-pills rev d3">
+        <span class="cpill sel">Acne & Pores</span>
+        <span class="cpill">Dryness</span>
+        <span class="cpill">Pigmentation</span>
+        <span class="cpill">Dullness</span>
+        <span class="cpill">Ageing</span>
+        <span class="cpill">Sensitive Skin</span>
+        <span class="cpill">Dark Circles</span>
+      </div>
+      <a href="#" class="btn-primary rev d4">Take Skin Quiz →</a>
+    </div>
+    <div class="concern-right">
+      <div class="concern-card rev d1">
+        <div class="cc-icon">⚡</div>
+        <div class="cc-title">Serums & Actives</div>
+        <div class="cc-count">486 products matching</div>
+      </div>
+      <div class="concern-card rev d2">
+        <div class="cc-icon">🛡️</div>
+        <div class="cc-title">Barrier Repair</div>
+        <div class="cc-count">212 products matching</div>
+      </div>
+      <div class="concern-card rev d3">
+        <div class="cc-icon">🌙</div>
+        <div class="cc-title">Night Treatments</div>
+        <div class="cc-count">178 products matching</div>
+      </div>
+      <div class="concern-card rev d4">
+        <div class="cc-icon">✨</div>
+        <div class="cc-title">Glow & Brightening</div>
+        <div class="cc-count">264 products matching</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ REVIEWS ═══════════════════ -->
+<section class="reviews">
+  <div class="section-eyebrow rev">Real Reviews</div>
+  <div class="section-header">
+    <h2 class="section-title rev d1">What India is <em>saying.</em></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card rev d1">
+      <div class="rv-quote">"</div>
+      <div class="rv-stars">★★★★★</div>
+      <p class="rv-text">The Minimalist Vitamin C serum genuinely transformed my skin texture in 3 weeks. I've repurchased 4 times already and recommended it to everyone I know.</p>
+      <div class="rv-author">
+        <div class="rv-avatar">P</div>
+        <div><div class="rv-name">Priya S.</div><div class="rv-product">Minimalist 10% Vitamin C Serum</div></div>
+      </div>
+    </div>
+    <div class="review-card rev d2">
+      <div class="rv-quote">"</div>
+      <div class="rv-stars">★★★★★</div>
+      <p class="rv-text">The Ordinary Niacinamide is the holy grail I didn't know I needed. Pores visibly smaller, oiliness controlled. This serum lives in my bathroom permanently.</p>
+      <div class="rv-author">
+        <div class="rv-avatar" style="background:#7C3AED">A</div>
+        <div><div class="rv-name">Anjali K.</div><div class="rv-product">The Ordinary Niacinamide 10% + Zinc</div></div>
+      </div>
+    </div>
+    <div class="review-card rev d3">
+      <div class="rv-quote">"</div>
+      <div class="rv-stars">★★★★★</div>
+      <p class="rv-text">Beauty of Joseon sunscreen is my 2025 beauty non-negotiable. Doesn't leave a white cast, doesn't break me out. K-beauty has ruined me for other sunscreens.</p>
+      <div class="rv-author">
+        <div class="rv-avatar" style="background:#0891B2">R</div>
+        <div><div class="rv-name">Rhea M.</div><div class="rv-product">Beauty of Joseon Relief Sunscreen</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ OFFER BANNER ═══════════════════ -->
+<div class="offer-banner rev">
+  <div class="ob-left">
+    <div class="ob-eyebrow">Limited Time · Spring 2026</div>
+    <div class="ob-title">Up to 60% OFF<br>on Bestsellers</div>
+    <div class="ob-sub">K-Beauty Sale · Minimalist · The Ordinary · Dot & Key</div>
+  </div>
+  <div class="ob-right">
+    <div class="ob-code">NYKAA60</div>
+    <a href="#" class="btn-white">Claim Offer →</a>
+  </div>
+</div>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:.4rem">
+      <div class="logo-mark">N</div>
+      <span class="logo-text">nykaa</span>
+    </div>
+    <p class="ft-brand-desc">India's #1 beauty and personal care destination. Authentic products, expert advice, and fast delivery across India.</p>
+    <div class="ft-social">
+      <div class="ft-soc-btn">𝕏</div>
+      <div class="ft-soc-btn">📸</div>
+      <div class="ft-soc-btn">▶</div>
+      <div class="ft-soc-btn">in</div>
+    </div>
+  </div>
+  <div class="ft-col">
+    <h5>Skincare</h5>
+    <ul>
+      <li><a href="#">Face Serums</a></li>
+      <li><a href="#">Moisturisers</a></li>
+      <li><a href="#">Sunscreen</a></li>
+      <li><a href="#">Cleansers</a></li>
+      <li><a href="#">Eye Care</a></li>
+      <li><a href="#">Night Creams</a></li>
+    </ul>
+  </div>
+  <div class="ft-col">
+    <h5>Top Brands</h5>
+    <ul>
+      <li><a href="#">Minimalist</a></li>
+      <li><a href="#">The Ordinary</a></li>
+      <li><a href="#">Dot & Key</a></li>
+      <li><a href="#">CeraVe</a></li>
+      <li><a href="#">Beauty of Joseon</a></li>
+      <li><a href="#">LANEIGE</a></li>
+    </ul>
+  </div>
+  <div class="ft-col">
+    <h5>Help</h5>
+    <ul>
+      <li><a href="#">Skin Quiz</a></li>
+      <li><a href="#">Track Order</a></li>
+      <li><a href="#">Returns</a></li>
+      <li><a href="#">Nykaa Prive</a></li>
+      <li><a href="#">Nykaa Now</a></li>
+      <li><a href="#">Contact Us</a></li>
+    </ul>
+  </div>
+</footer>
+<div style="background:var(--dark);padding:0 4.5rem">
+  <div class="ft-bottom">
+    <p>© 2026 Nykaa (FSN E-Commerce Ventures Ltd). All rights reserved.</p>
+    <div class="ft-badges">
+      <span class="ft-b">Certified Authentic</span>
+      <span class="ft-b">Secure Payments</span>
+      <span class="ft-b">Cruelty Free</span>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── CURSOR ──
+const cur = document.getElementById('cur'), curR = document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function tick(){
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+  rx+=(mx-rx)*.13;ry+=(my-ry)*.13;
+  curR.style.left=rx+'px';curR.style.top=ry+'px';
+  requestAnimationFrame(tick);
+})();
+document.querySelectorAll('a,button,.product-card,.brand-tab,.cat-card,.concern-card,.cpill').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.classList.add('hov');curR.classList.add('hov');});
+  el.addEventListener('mouseleave',()=>{cur.classList.remove('hov');curR.classList.remove('hov');});
+});
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',scrollY>40);
+});
+
+// ── HERO CANVAS – animated gradient orbs ──
+const canvas = document.getElementById('heroCanvas');
+const ctx = canvas.getContext('2d');
+function resizeCanvas(){canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;}
+resizeCanvas();window.addEventListener('resize',resizeCanvas);
+
+const orbs=[
+  {x:200,y:200,r:180,vx:.3,vy:.2,h:'rgba(252,39,121,'},
+  {x:500,y:100,r:140,vx:-.2,vy:.3,h:'rgba(255,107,168,'},
+  {x:300,y:400,r:160,vx:.2,vy:-.25,h:'rgba(255,214,232,'},
+  {x:600,y:350,r:120,vx:-.3,vy:-.2,h:'rgba(255,192,203,'},
+];
+function drawCanvas(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  orbs.forEach(o=>{
+    o.x+=o.vx;o.y+=o.vy;
+    if(o.x<-o.r)o.x=canvas.width+o.r;
+    if(o.x>canvas.width+o.r)o.x=-o.r;
+    if(o.y<-o.r)o.y=canvas.height+o.r;
+    if(o.y>canvas.height+o.r)o.y=-o.r;
+    const g=ctx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);
+    g.addColorStop(0,o.h+'.12)');
+    g.addColorStop(1,o.h+'0)');
+    ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,Math.PI*2);
+    ctx.fillStyle=g;ctx.fill();
+  });
+  requestAnimationFrame(drawCanvas);
+}
+drawCanvas();
+
+// ── HERO PARTICLES (rising sparkles) ──
+const pContainer = document.getElementById('particles');
+function spawnParticle(){
+  const p = document.createElement('div');
+  const size = 4+Math.random()*6;
+  const x = Math.random()*100;
+  const dur = 4+Math.random()*5;
+  const delay = Math.random()*2;
+  p.style.cssText=`
+    position:absolute;
+    left:${x}%;bottom:10%;
+    width:${size}px;height:${size}px;
+    background:rgba(252,39,121,${0.2+Math.random()*0.4});
+    border-radius:50%;
+    animation:particleRise ${dur}s ${delay}s ease-in forwards;
+    pointer-events:none;
+  `;
+  pContainer.appendChild(p);
+  setTimeout(()=>p.remove(),(dur+delay)*1000+200);
+}
+setInterval(spawnParticle,300);
+
+// ── SCROLL REVEAL ──
+const revEls=document.querySelectorAll('.rev');
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});
+},{threshold:.12});
+revEls.forEach(el=>io.observe(el));
+
+// ── BRAND TABS ──
+document.querySelectorAll('.brand-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.brand-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+
+// ── CONCERN PILLS ──
+document.querySelectorAll('.cpill').forEach(pill=>{
+  pill.addEventListener('click',()=>{
+    document.querySelectorAll('.cpill').forEach(p=>p.classList.remove('sel'));
+    pill.classList.add('sel');
+  });
+});
+</script>
+</body>
+</html>
